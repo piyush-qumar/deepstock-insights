@@ -1,0 +1,43 @@
+# Sized for a small Colima VM (colima start --cpu 2 --memory 2).
+# The API needs no database: predictions are precomputed and served from memory.
+# MongoDB (raw report endpoints) is opt-in:  docker compose --profile mongo up
+
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      DATABASE_NAME: deepstock
+    mem_limit: 512m
+
+  mongo:
+    image: mongo:7
+    profiles: ["mongo"]
+    # WiredTiger defaults to ~50% of VM RAM for its cache; 256 MB is plenty here.
+    command: ["--wiredTigerCacheSizeGB", "0.25", "--quiet"]
+    volumes:
+      - mongo-data:/data/db
+    # Host port 27018, because a native MongoDB may already own 27017.
+    ports:
+      - "27018:27017"
+    mem_limit: 512m
+
+  # One-off: load the scraped CSVs into MongoDB.
+  #   docker compose --profile mongo run --rm loader
+  loader:
+    build: ./backend
+    profiles: ["mongo"]
+    command: ["python", "-m", "app.async_main"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      DATABASE_NAME: deepstock
+    volumes:
+      - ./backend/app/scraper:/app/app/scraper:ro
+    depends_on:
+      - mongo
+    mem_limit: 512m
+
+volumes:
+  mongo-data:

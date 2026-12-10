@@ -1,11 +1,19 @@
-import asyncio
+"""Load the scraped NSE equity list and Screener reports into MongoDB.
 
-from db import insert_equity_list_async, insert_stock_reports_async
+    cd backend && python -m app.async_main
+"""
+import asyncio
+from pathlib import Path
+
+from app.db import insert_equity_list_async, insert_stock_reports_async
+
+SCRAPER = Path(__file__).resolve().parent / "scraper"
+
 
 async def main():
-    await insert_equity_list_async("scraper/data/nse_equity_list.csv") #TODO: Update the date in the filename
-    # Insert stock reports from the specified directory
-    await insert_stock_reports_async("scraper/stock_reports/")   # Adjust the path as needed for both the files
+    await insert_equity_list_async(str(SCRAPER / "data" / "nse_equity_list.csv"))
+    await insert_stock_reports_async(str(SCRAPER / "stock_reports"))
+
 
 if __name__ == "__main__":
     asyncio.run(main())

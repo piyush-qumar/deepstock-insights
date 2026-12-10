@@ -1,25 +1,24 @@
+"""Raw data endpoints backed by MongoDB (optional; needs `motor` and a running DB)."""
 from fastapi import APIRouter, HTTPException
-from app.models.stock import StockData, Prediction
+
 from app.db import db
 
-router = APIRouter()
+router = APIRouter(prefix="/raw", tags=["Raw data (MongoDB)"])
 
-@router.post("/stock", tags=["Stock"])
-async def save_stock_data(stock: StockData):
-    await db["stock_data"].insert_one(stock.dict())
-    return {"message": "Stock data saved"}
+NO_ID = {"_id": 0}  # ObjectId is not JSON-serialisable
 
-@router.get("/stock/{ticker}", tags=["Stock"])
-async def get_stock_data(ticker: str):
-    data = db["stock_data"].find({"ticker": ticker})
-    return [doc async for doc in data]
 
-@router.post("/predict", tags=["Prediction"])
-async def save_prediction(pred: Prediction):
-    await db["predictions"].insert_one(pred.dict())
-    return {"message": "Prediction saved"}
+@router.get("/reports/{symbol}")
+async def get_report(symbol: str):
+    doc = await db.stock_reports.find_one({"symbol": symbol.upper()}, NO_ID)
+    if doc is None:
+        raise HTTPException(404, f"No report for {symbol}")
+    return doc
 
-@router.get("/predict/{ticker}", tags=["Prediction"])
-async def get_prediction(ticker: str):
-    data = db["predictions"].find({"ticker": ticker})
-    return [doc async for doc in data]
+
+@router.get("/equities/{symbol}")
+async def get_equity(symbol: str):
+    doc = await db.equity_list.find_one({"symbol": symbol.upper()}, NO_ID)
+    if doc is None:
+        raise HTTPException(404, f"Unknown symbol {symbol}")
+    return doc

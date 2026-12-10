@@ -1,0 +1,440 @@
+{
+  "trained_at": "2026-12-06T17:47:30+00:00",
+  "task": "Will net profit in the next fiscal year exceed this year's?",
+  "model": "HistGradientBoostingClassifier",
+  "n_companies": 2108,
+  "n_training_rows": 14011,
+  "n_features": 33,
+  "train_years": "FY2014\u2013FY2024",
+  "thresholds": {
+    "bullish": 0.7,
+    "bearish": 0.5
+  },
+  "backtest": {
+    "per_year": [
+      {
+        "test_year": "FY2019 \u2192 FY2020",
+        "n_train": 5297,
+        "n_test": 1300,
+        "positive_rate": 0.45,
+        "gbm": {
+          "auc": 0.5852,
+          "accuracy": 0.5238,
+          "brier": 0.2661
+        },
+        "logreg": {
+          "auc": 0.5979,
+          "accuracy": 0.4838,
+          "brier": 0.2648
+        },
+        "momentum": {
+          "auc": 0.4759,
+          "accuracy": 0.4731,
+          "brier": 0.326
+        },
+        "base_rate": {
+          "auc": 0.5,
+          "accuracy": 0.45,
+          "brier": 0.2714
+        }
+      },
+      {
+        "test_year": "FY2020 \u2192 FY2021",
+        "n_train": 6597,
+        "n_test": 1388,
+        "positive_rate": 0.6066,
+        "gbm": {
+          "auc": 0.6032,
+          "accuracy": 0.5713,
+          "brier": 0.2368
+        },
+        "logreg": {
+          "auc": 0.5966,
+          "accuracy": 0.6203,
+          "brier": 0.2341
+        },
+        "momentum": {
+          "auc": 0.4949,
+          "accuracy": 0.4762,
+          "brier": 0.3244
+        },
+        "base_rate": {
+          "auc": 0.5,
+          "accuracy": 0.6066,
+          "brier": 0.2397
+        }
+      },
+      {
+        "test_year": "FY2021 \u2192 FY2022",
+        "n_train": 7985,
+        "n_test": 1456,
+        "positive_rate": 0.7287,
+        "gbm": {
+          "auc": 0.6022,
+          "accuracy": 0.6545,
+          "brier": 0.2214
+        },
+        "logreg": {
+          "auc": 0.5947,
+          "accuracy": 0.7109,
+          "brier": 0.2199
+        },
+        "momentum": {
+          "auc": 0.4542,
+          "accuracy": 0.4952,
+          "brier": 0.3149
+        },
+        "base_rate": {
+          "auc": 0.5,
+          "accuracy": 0.7287,
+          "brier": 0.2199
+        }
+      },
+      {
+        "test_year": "FY2022 \u2192 FY2023",
+        "n_train": 9441,
+        "n_test": 1497,
+        "positive_rate": 0.5825,
+        "gbm": {
+          "auc": 0.6109,
+          "accuracy": 0.6172,
+          "brier": 0.2326
+        },
+        "logreg": {
+          "auc": 0.5941,
+          "accuracy": 0.6132,
+          "brier": 0.2355
+        },
+        "momentum": {
+          "auc": 0.4945,
+          "accuracy": 0.5257,
+          "brier": 0.2996
+        },
+        "base_rate": {
+          "auc": 0.5,
+          "accuracy": 0.5825,
+          "brier": 0.2436
+        }
+      },
+      {
+        "test_year": "FY2023 \u2192 FY2024",
+        "n_train": 10938,
+        "n_test": 1537,
+        "positive_rate": 0.6493,
+        "gbm": {
+          "auc": 0.6513,
+          "accuracy": 0.6435,
+          "brier": 0.22
+        },
+        "logreg": {
+          "auc": 0.5597,
+          "accuracy": 0.6207,
+          "brier": 0.2326
+        },
+        "momentum": {
+          "auc": 0.527,
+          "accuracy": 0.542,
+          "brier": 0.2915
+        },
+        "base_rate": {
+          "auc": 0.5,
+          "accuracy": 0.6493,
+          "brier": 0.2301
+        }
+      },
+      {
+        "test_year": "FY2024 \u2192 FY2025",
+        "n_train": 12475,
+        "n_test": 1536,
+        "positive_rate": 0.6185,
+        "gbm": {
+          "auc": 0.6508,
+          "accuracy": 0.6341,
+          "brier": 0.2208
+        },
+        "logreg": {
+          "auc": 0.5763,
+          "accuracy": 0.612,
+          "brier": 0.2341
+        },
+        "momentum": {
+          "auc": 0.5262,
+          "accuracy": 0.5547,
+          "brier": 0.2852
+        },
+        "base_rate": {
+          "auc": 0.5,
+          "accuracy": 0.6185,
+          "brier": 0.2361
+        }
+      }
+    ],
+    "overall": {
+      "gbm": {
+        "auc": 0.6046,
+        "accuracy": 0.6098,
+        "brier": 0.2321
+      },
+      "logreg": {
+        "auc": 0.5664,
+        "accuracy": 0.6125,
+        "brier": 0.2363
+      },
+      "momentum": {
+        "auc": 0.4982,
+        "accuracy": 0.5129,
+        "brier": 0.3061
+      },
+      "base_rate": {
+        "auc": 0.4529,
+        "accuracy": 0.6091,
+        "brier": 0.2395
+      }
+    },
+    "mean_auc_by_year": {
+      "gbm": 0.6173,
+      "logreg": 0.5866,
+      "momentum": 0.4954,
+      "base_rate": 0.5
+    },
+    "signal_buckets": {
+      "bullish": {
+        "share_of_stocks": 0.1996,
+        "actual_growth_rate": 0.7257
+      },
+      "neutral": {
+        "share_of_stocks": 0.536,
+        "actual_growth_rate": 0.6202
+      },
+      "bearish": {
+        "share_of_stocks": 0.2644,
+        "actual_growth_rate": 0.4987
+      }
+    },
+    "calibration": [
+      {
+        "predicted": 0.303,
+        "observed": 0.412,
+        "n": 872
+      },
+      {
+        "predicted": 0.436,
+        "observed": 0.552,
+        "n": 871
+      },
+      {
+        "predicted": 0.493,
+        "observed": 0.576,
+        "n": 871
+      },
+      {
+        "predicted": 0.536,
+        "observed": 0.579,
+        "n": 872
+      },
+      {
+        "predicted": 0.574,
+        "observed": 0.592,
+        "n": 871
+      },
+      {
+        "predicted": 0.609,
+        "observed": 0.603,
+        "n": 871
+      },
+      {
+        "predicted": 0.643,
+        "observed": 0.648,
+        "n": 872
+      },
+      {
+        "predicted": 0.679,
+        "observed": 0.677,
+        "n": 871
+      },
+      {
+        "predicted": 0.721,
+        "observed": 0.684,
+        "n": 871
+      },
+      {
+        "predicted": 0.793,
+        "observed": 0.767,
+        "n": 872
+      }
+    ],
+    "base_rate": 0.6091
+  },
+  "feature_importance": [
+    {
+      "feature": "other_income_share",
+      "label": "Other income / pre-tax profit",
+      "importance": 0.0298
+    },
+    {
+      "feature": "q4_sales_yoy",
+      "label": "Q4 sales growth YoY",
+      "importance": 0.0294
+    },
+    {
+      "feature": "q4_profit_yoy",
+      "label": "Q4 net profit growth YoY",
+      "importance": 0.0185
+    },
+    {
+      "feature": "net_margin",
+      "label": "Net margin %",
+      "importance": 0.0138
+    },
+    {
+      "feature": "tax_rate",
+      "label": "Tax rate %",
+      "importance": 0.0085
+    },
+    {
+      "feature": "capex_intensity",
+      "label": "Investing outflow / sales",
+      "importance": 0.0083
+    },
+    {
+      "feature": "roe",
+      "label": "Return on equity",
+      "importance": 0.0064
+    },
+    {
+      "feature": "dividend_payout",
+      "label": "Dividend payout %",
+      "importance": 0.0061
+    },
+    {
+      "feature": "roce",
+      "label": "ROCE %",
+      "importance": 0.0048
+    },
+    {
+      "feature": "cfo_to_profit",
+      "label": "Operating cash flow / net profit",
+      "importance": 0.0044
+    },
+    {
+      "feature": "profit_growth_prev",
+      "label": "Net profit growth (prior year)",
+      "importance": 0.0041
+    },
+    {
+      "feature": "promoter_pct",
+      "label": "Promoter holding %",
+      "importance": 0.0039
+    },
+    {
+      "feature": "shareholder_growth",
+      "label": "Shareholder count growth",
+      "importance": 0.0032
+    },
+    {
+      "feature": "sales_growth_1y",
+      "label": "Sales growth (1y)",
+      "importance": 0.0024
+    },
+    {
+      "feature": "asset_growth",
+      "label": "Total asset growth (1y)",
+      "importance": 0.0023
+    },
+    {
+      "feature": "fii_change",
+      "label": "FII holding change (pp)",
+      "importance": 0.0023
+    },
+    {
+      "feature": "profit_growth_1y",
+      "label": "Net profit growth (1y)",
+      "importance": 0.0022
+    },
+    {
+      "feature": "profit_vs_3y_avg",
+      "label": "Net profit vs 3y average",
+      "importance": 0.0018
+    },
+    {
+      "feature": "opm_change",
+      "label": "Operating margin change (pp)",
+      "importance": 0.0013
+    },
+    {
+      "feature": "sales_cagr_3y",
+      "label": "Sales CAGR (3y)",
+      "importance": 0.001
+    },
+    {
+      "feature": "interest_coverage",
+      "label": "Interest coverage (x)",
+      "importance": 0.0006
+    },
+    {
+      "feature": "dii_change",
+      "label": "DII holding change (pp)",
+      "importance": 0.0004
+    },
+    {
+      "feature": "growth_streak_3y",
+      "label": "Profit growth streak (of last 3y)",
+      "importance": 0.0002
+    },
+    {
+      "feature": "loss_making",
+      "label": "Loss-making this year",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_financial",
+      "label": "Bank / NBFC reporting format",
+      "importance": -0.0001
+    },
+    {
+      "feature": "roce_change",
+      "label": "ROCE change (pp)",
+      "importance": -0.0002
+    },
+    {
+      "feature": "ccc_change",
+      "label": "Cash conversion cycle change (days)",
+      "importance": -0.0002
+    },
+    {
+      "feature": "log_sales",
+      "label": "Company size (log sales)",
+      "importance": -0.0002
+    },
+    {
+      "feature": "opm",
+      "label": "Operating margin %",
+      "importance": -0.0003
+    },
+    {
+      "feature": "debt_to_equity",
+      "label": "Debt / equity",
+      "importance": -0.0003
+    },
+    {
+      "feature": "cfo_margin",
+      "label": "Operating cash flow / sales",
+      "importance": -0.0018
+    },
+    {
+      "feature": "promoter_change",
+      "label": "Promoter holding change (pp)",
+      "importance": -0.0018
+    },
+    {
+      "feature": "working_capital_days",
+      "label": "Working capital days",
+      "importance": -0.0027
+    }
+  ],
+  "signal_counts": {
+    "neutral": 639,
+    "bullish": 598,
+    "bearish": 370
+  }
+}
